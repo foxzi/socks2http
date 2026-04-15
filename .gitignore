@@ -1,0 +1,24 @@
+# Binaries
+socks2http
+
+# Build artifacts
+build/
+dist/
+
+# Go test/coverage
+*.out
+coverage.out
+
+# Go workspace
+go.work
+go.work.sum
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
