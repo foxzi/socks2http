@@ -25,6 +25,13 @@ import (
 	"golang.org/x/net/proxy"
 )
 
+// Информация о версии (заполняется через ldflags при сборке)
+var (
+	Version   = "dev"
+	BuildTime = "unknown"
+	GitCommit = "unknown"
+)
+
 // Константы типов прокси
 const (
 	ProxyTypeSOCKS4 = 4
@@ -563,20 +570,28 @@ func main() {
 	var listenPort int
 	var proxyURL string
 	var logLevel string
+	var showVersion bool
 
 	// Длинные версии параметров
 	flag.StringVar(&listenHost, "listen-host", "127.0.0.1", "Локальный адрес для входящих соединений")
 	flag.IntVar(&listenPort, "listen-port", 8888, "Локальный порт для входящих соединений")
 	flag.StringVar(&proxyURL, "proxy-url", "", "URL прокси в формате socks5://user:password@server:port или http://user:password@server:port")
 	flag.StringVar(&logLevel, "log-level", "INFO", "Уровень логирования (DEBUG, INFO, WARNING, ERROR, CRITICAL)")
+	flag.BoolVar(&showVersion, "version", false, "Показать версию и выйти")
 
 	// Короткие версии параметров
 	flag.StringVar(&listenHost, "h", "127.0.0.1", "Локальный адрес (короткая версия)")
 	flag.IntVar(&listenPort, "p", 8888, "Локальный порт (короткая версия)")
 	flag.StringVar(&proxyURL, "u", "", "URL прокси (короткая версия)")
 	flag.StringVar(&logLevel, "l", "INFO", "Уровень логирования (короткая версия)")
+	flag.BoolVar(&showVersion, "v", false, "Показать версию (короткая версия)")
 
 	flag.Parse()
+
+	if showVersion {
+		fmt.Printf("socks2http %s\ncommit: %s\nbuilt:  %s\n", Version, GitCommit, BuildTime)
+		os.Exit(0)
+	}
 
 	if proxyURL == "" {
 		log.Fatalf("Необходимо указать URL прокси (-u или --proxy-url)")
